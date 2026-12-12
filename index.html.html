@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srivats | MBA Food & Agribusiness Management — Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp domain & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0B1F17',
+              900: '#143627',
+              800: '#1B4332',
+              700: '#2D6A4F',
+              600: '#40916C',
+              500: '#52B788',
+              100: '#D8F3DC',
+              50: '#F1F8F4',
+            },
+            harvest: {
+              600: '#B07D48',
+              500: '#D4A373',
+              400: '#E9C46A',
+              100: '#FAF0DC',
+              50: '#FDF9F2',
+            },
+            stone: {
+              900: '#1B2622',
+              700: '#3D4C46',
+              500: '#64756E',
+              200: '#E2E8E5',
+              100: '#F3F6F4',
+              50: '#F8FAF9',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          boxShadow: {
+            'editorial': '0 10px 30px -10px rgba(20, 54, 39, 0.08)',
+            'editorial-hover': '0 20px 40px -12px rgba(20, 54, 39, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1B2622;
+      background-color: #F8FAF9;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-editorial {
+      font-family: 'Fraunces', serif;
+    }
+
+    /* Subtle topographic / organic grid pattern for hero */
+    .agri-pattern {
+      background-image: radial-gradient(rgba(45, 106, 79, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F6F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #95B8A6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2D6A4F;
+    }
+
+    /* Print styling for executive resume view */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        break-inside: avoid;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-700 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/80 transition-all no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand / Name -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-forest-900 text-white flex items-center justify-center font-editorial font-bold text-xl shadow-sm group-hover:bg-forest-700 transition-colors">
+            S
+          </div>
+          <div>
+            <span class="font-editorial font-bold text-lg text-forest-900 tracking-tight block leading-none">SRIVATS</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-forest-700 mt-0.5 block">MBA • Food & Agribusiness</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <a href="#profile" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Profile</a>
+          <a href="#experience" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Experience</a>
+          <a href="#education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Education</a>
+          <a href="#certifications" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Certifications</a>
+          <a href="#skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Skills</a>
+          <a href="#leadership" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Leadership & Awards</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button onclick="window.print()" title="Print or Save Portfolio as PDF" class="px-3.5 py-2 rounded-xl border border-stone-200 text-stone-700 hover:border-forest-700 hover:text-forest-900 text-sm font-medium transition-all flex items-center gap-2 bg-white">
+            <i class="fa-solid fa-print text-xs text-forest-700"></i>
+            <span class="hidden xl:inline">Print View</span>
+          </button>
+          <a href="#contact" class="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+            <span>Connect</span>
+            <i class="fa-solid fa-arrow-right text-xs text-harvest-400"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <a href="#profile" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Profile & Vision</a>
+      <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Internship Experience</a>
+      <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Education Qualifications</a>
+      <a href="#certifications" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Certifications (7)</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Core Skills Matrix</a>
+      <a href="#leadership" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-forest-50 hover:text-forest-900">Leadership & Awards</a>
+      <div class="pt-3 flex flex-wrap gap-2 px-2">
+        <a href="#contact" class="mobile-nav-link flex-1 text-center py-2.5 px-4 rounded-xl bg-forest-900 text-white font-semibold text-sm">Summer Internship Inquiry</a>
+        <button onclick="window.print()" class="py-2.5 px-4 rounded-xl border border-stone-200 text-stone-700 font-medium text-sm">
+          <i class="fa-solid fa-print"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & PROFILE SECTION -->
+  <section id="top" class="relative agri-pattern pt-10 pb-16 md:pt-16 md:pb-24 border-b border-stone-200/80">
+    <div id="profile" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Status / Institution Pills -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-6 reveal">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900 text-white text-xs font-semibold tracking-wide shadow-sm">
+          <i class="fa-solid fa-building-columns text-harvest-400"></i>
+          SIBM NAGPUR • MBA (Food & Agribusiness Management)
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-harvest-100 text-harvest-600 border border-harvest-500/30 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-forest-600 animate-pulse"></span>
+          Open to Summer Internships
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-medium">
+          <i class="fa-solid fa-location-dot text-forest-700"></i>
+          Patna, Bihar • Age 23 • Male
+        </span>
+      </div>
+
+      <!-- Main Hero Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left Column: Identity & Executive Summary -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-forest-950 tracking-tight leading-[1.1]">
+              Srivats
+            </h1>
+            <p class="mt-3 text-lg sm:text-xl font-medium text-forest-700">
+              Bridging Grassroots Agronomy with Data-Driven Agribusiness & Supply Chain Operations
+            </p>
+          </div>
+
+          <!-- Executive Summary Card -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest-700 mb-3">
+              <i class="fa-solid fa-seedling"></i>
+              <span>Executive Profile</span>
+            </div>
+            <p class="text-stone-700 text-base sm:text-[17px] leading-relaxed">
+              MBA (Food & Agribusiness Management) candidate at <strong class="text-forest-900 font-semibold">SIBM Nagpur</strong> with a <strong class="text-forest-900 font-semibold">B.Sc. (Agriculture)</strong> foundation and hands-on field experience in farmer advisory, crop protection, rural value-chain analysis and team operations across AgriTech, NGO and village-level programmes.
+            </p>
+
+            <!-- Direct Contact & Quick-Copy Bar -->
+            <div class="mt-6 pt-5 border-t border-stone-100 flex flex-wrap items-center gap-3">
+              <button onclick="copyToClipboard('+91-9370753559', 'Phone number')" class="group inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-forest-50 border border-stone-200 hover:border-forest-600/40 text-sm font-medium text-stone-800 transition-all">
+                <i class="fa-solid fa-phone text-forest-700"></i>
+                <span>+91-9370753559</span>
+                <i class="fa-regular fa-copy text-xs text-stone-400 group-hover:text-forest-700"></i>
+              </button>
+
+              <button onclick="copyToClipboard('srivats.2028@sibmnagpur.edu.in', 'Email address')" class="group inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-forest-50 border border-stone-200 hover:border-forest-600/40 text-sm font-medium text-stone-800 transition-all">
+                <i class="fa-solid fa-envelope text-forest-700"></i>
+                <span class="break-all">srivats.2028@sibmnagpur.edu.in</span>
+                <i class="fa-regular fa-copy text-xs text-stone-400 group-hover:text-forest-700"></i>
+              </button>
+
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Srivats%20SIBM%20Nagpur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-sm font-semibold shadow-sm transition-all">
+                <i class="fa-brands fa-linkedin text-base"></i>
+                <span>LinkedIn</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-80"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Key Impact Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+              <div class="text-2xl font-editorial font-bold text-forest-900">5 Mos.</div>
+              <div class="text-xs font-medium text-stone-500 mt-0.5">Village RAWE Field Immersion</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+              <div class="text-2xl font-editorial font-bold text-forest-900">45 Days</div>
+              <div class="text-xs font-medium text-stone-500 mt-0.5">AgriTech Farmer Advisory</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+              <div class="text-2xl font-editorial font-bold text-forest-900">5 Courses</div>
+              <div class="text-xs font-medium text-stone-500 mt-0.5">UIUC Supply Chain & Risk</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+              <div class="text-2xl font-editorial font-bold text-forest-900">7.60/10</div>
+              <div class="text-xs font-medium text-stone-500 mt-0.5">B.Sc. (Agriculture) CGPA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Career Vision & Objectives Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-8 shadow-editorial relative overflow-hidden">
+            <!-- Decorative subtle circle -->
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-forest-700/30 pointer-events-none"></div>
+            <div class="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-harvest-500/10 pointer-events-none"></div>
+
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-harvest-400">Career Trajectory</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-medium text-forest-100">SIBM Nagpur • Batch 2028</span>
+              </div>
+
+              <!-- Interactive Horizon Switcher -->
+              <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-forest-950/70 border border-white/10 mb-6" role="tablist">
+                <button id="btn-short-term" onclick="switchGoal('short')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-harvest-400 text-forest-950 shadow-sm">
+                  <i class="fa-solid fa-compass mr-1.5"></i>Short-Term Goal
+                </button>
+                <button id="btn-long-term" onclick="switchGoal('long')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-forest-100 hover:text-white">
+                  <i class="fa-solid fa-mountain-sun mr-1.5"></i>Long-Term Vision
+                </button>
+              </div>
+
+              <!-- Short-Term Content -->
+              <div id="goal-short-panel" class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-forest-800 border border-forest-600/40 text-xs font-semibold text-harvest-400">
+                  <i class="fa-solid fa-briefcase"></i>
+                  Summer Internship Objective
+                </div>
+                <h2 class="text-2xl font-editorial font-bold text-white leading-snug">
+                  Seeking a Summer Internship in Agri Supply Chain, Market Research or Agribusiness Operations
+                </h2>
+                <p class="text-forest-100/90 text-sm leading-relaxed">
+                  Ready to deploy grassroots agricultural science training, farmer-engagement insight, and structured Excel-based operational reporting to solve real-world agribusiness challenges.
+                </p>
+                <div class="pt-2 space-y-2">
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Agri Supply Chain Management</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Agribusiness Market & Value-Chain Research</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Field & Agribusiness Operations</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Long-Term Content -->
+              <div id="goal-long-panel" class="hidden space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-forest-800 border border-forest-600/40 text-xs font-semibold text-harvest-400">
+                  <i class="fa-solid fa-chart-line"></i>
+                  Strategic Leadership Vision
+                </div>
+                <h2 class="text-2xl font-editorial font-bold text-white leading-snug">
+                  To Lead Data-Driven, Sustainable and Efficient Agricultural Value Chains
+                </h2>
+                <p class="text-forest-100/90 text-sm leading-relaxed">
+                  Combining deep field empathy from village-level agricultural extension with analytical supply-chain risk mitigation to modernize farm-to-market ecosystems.
+                </p>
+                <div class="pt-2 space-y-2">
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Data-Driven Decision Making in Agri-Inputs & Outputs</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Climate & Production Risk Mitigation</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-xs font-medium text-forest-100">
+                    <i class="fa-solid fa-circle-check text-harvest-400"></i>
+                    <span>Inclusive & Resilient Rural Livelihood Chains</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-7 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-white text-forest-950 hover:bg-harvest-100 font-bold text-sm text-center transition-all shadow-sm">
+                  Discuss Internship Opportunities
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP EXPERIENCE SECTION -->
+  <section id="experience" class="py-16 md:py-24 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Interactive Filter -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-700 block mb-2">Field & Operational Track Record</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Internship Experience</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">
+            Hands-on exposure spanning AgriTech farmer advisory, NGO people & project operations, and a 5-month village-level Rural Agriculture Work Experience (RAWE).
+          </p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="flex flex-wrap gap-2 no-print" id="exp-filters">
+          <button onclick="filterExperience('all')" data-filter="all" class="exp-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all">
+            All (3)
+          </button>
+          <button onclick="filterExperience('agritech')" data-filter="agritech" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all">
+            AgriTech Advisory
+          </button>
+          <button onclick="filterExperience('ngo')" data-filter="ngo" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all">
+            NGO Operations
+          </button>
+          <button onclick="filterExperience('rural')" data-filter="rural" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all">
+            Rural Field Work (RAWE)
+          </button>
+        </div>
+      </div>
+
+      <!-- Experience Cards Stack -->
+      <div class="space-y-6" id="experience-list">
+        <!-- Experience 1: BKK AgriTech -->
+        <article data-category="agritech" class="exp-card reveal bg-stone-50/70 hover:bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-editorial hover:shadow-editorial-hover transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-stone-200/80">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-forest-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i class="fa-solid fa-wheat-awn text-xl text-harvest-400"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold text-forest-950">BKK AgriTech</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 text-xs font-semibold">AgriTech • FAIP</span>
+                </div>
+                <p class="text-base sm:text-lg font-semibold text-forest-700 mt-0.5">Field & Advisory Intern (FAIP)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start lg:self-center">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-semibold text-stone-800">
+                <i class="fa-regular fa-calendar text-forest-700"></i>
+                Aug '26 – Sep '26 (45 Days)
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Learnings & Responsibilities</div>
+            <ul class="space-y-3 text-stone-700 text-sm sm:text-base leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                <span>Completed a <strong class="text-forest-950 font-semibold">45-day Field & Advisory Internship Program (FAIP)</strong> in the <strong class="text-forest-950 font-semibold">Agricultural Advisory & Farmer Engagement Department</strong>, gaining end-to-end exposure to farmer advisory operations.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                <span>Engaged farmers through <strong class="text-forest-950 font-semibold">structured communication, crop observation and crop-protection guidance</strong>; supported field-level problem solving across AgriTech operations.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-harvest-100 text-harvest-600 flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                  <i class="fa-solid fa-award"></i>
+                </span>
+                <span>Received an <strong class="text-forest-950 font-semibold">Experience Letter and Certificate of Internship</strong> from the <strong class="text-forest-950 font-semibold">Founder & CVO, BKK AgriTech</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Experience 2: The Sankalp NGO -->
+        <article data-category="ngo" class="exp-card reveal bg-stone-50/70 hover:bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-editorial hover:shadow-editorial-hover transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-stone-200/80">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-forest-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i class="fa-solid fa-people-group text-xl text-harvest-400"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold text-forest-950">The Sankalp NGO</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-harvest-100 text-harvest-600 text-xs font-semibold">Operations & HR Management</span>
+                </div>
+                <p class="text-base sm:text-lg font-semibold text-forest-700 mt-0.5">Operation & People Management Associate Intern</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start lg:self-center">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-semibold text-stone-800">
+                <i class="fa-regular fa-calendar text-forest-700"></i>
+                Jul '26 – Sep '26
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Learnings & Responsibilities</div>
+            <ul class="space-y-3 text-stone-700 text-sm sm:text-base leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                <span>Oversaw <strong class="text-forest-950 font-semibold">daily operations</strong>; coordinated with department heads to meet <strong class="text-forest-950 font-semibold">manpower needs and project timelines</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                <span>Led intern teams across departments: conducted <strong class="text-forest-950 font-semibold">interviews, onboarding and attendance/performance tracking</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">3</span>
+                <span>Prepared <strong class="text-forest-950 font-semibold">weekly operations and people-management reports</strong>; ensured on-time, professional task delivery.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Experience 3: Rural Agriculture Work Experience (RAWE) -->
+        <article data-category="rural" class="exp-card reveal bg-stone-50/70 hover:bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-editorial hover:shadow-editorial-hover transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-stone-200/80">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-forest-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i class="fa-solid fa-tractor text-xl text-harvest-400"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold text-forest-950">Rural Agriculture Work Experience (RAWE)</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 text-xs font-semibold">5-Month Village Immersion</span>
+                </div>
+                <p class="text-base sm:text-lg font-semibold text-forest-700 mt-0.5">Field Intern</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start lg:self-center">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-semibold text-stone-800">
+                <i class="fa-regular fa-calendar text-forest-700"></i>
+                Jul '24 – Nov '24 (5 Months)
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Learnings & Responsibilities</div>
+            <ul class="space-y-3 text-stone-700 text-sm sm:text-base leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                <span>Collaborated with <strong class="text-forest-950 font-semibold">farming communities across multiple villages</strong> in a 5-month field placement to study <strong class="text-forest-950 font-semibold">rural livelihood systems and farm management practices</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                <span>Analyzed <strong class="text-forest-950 font-semibold">crop production techniques, input-use patterns and extension activities</strong> to identify operational challenges faced by farmers and agribusiness stakeholders.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">3</span>
+                <span>Compiled findings into a <strong class="text-forest-950 font-semibold">structured field report on agricultural value chains and rural agribusiness operations</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION QUALIFICATIONS SECTION -->
+  <section id="education" class="py-16 md:py-24 bg-stone-50 border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-700 block mb-2">Academic Foundation</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Education Qualifications</h2>
+        <p class="text-stone-600 mt-2 max-w-2xl">
+          Specialized agribusiness management training built upon a four-year undergraduate degree in agricultural sciences.
+        </p>
+      </div>
+
+      <!-- Responsive Education Timeline Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- MBA -->
+        <div class="reveal bg-white rounded-3xl p-6 sm:p-7 border-2 border-forest-800 shadow-editorial relative">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-forest-900 text-white text-xs font-bold tracking-wide">
+              PURSUING
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Postgraduate</span>
+          </div>
+          <h3 class="text-xl font-bold text-forest-950">MBA (Food & Agribusiness Management)</h3>
+          <p class="text-forest-700 font-semibold text-sm sm:text-base mt-1">
+            Symbiosis Institute of Business Management (SIBM), Nagpur
+          </p>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-600">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-forest-700"></i> Nagpur, Maharashtra</span>
+            <span class="font-semibold text-forest-900">Placement Coordinator (PlaceCom)</span>
+          </div>
+        </div>
+
+        <!-- B.Sc. Agriculture -->
+        <div class="reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold">
+              2025
+            </span>
+            <span class="px-3 py-1 rounded-full bg-harvest-100 text-harvest-600 text-xs font-bold">
+              CGPA: 7.60 / 10
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-forest-950">B.Sc. (Agriculture)</h3>
+          <p class="text-forest-700 font-semibold text-sm sm:text-base mt-1">
+            Vasantrao Naik Marathwada Krishi Vidyapeeth, Parbhani
+          </p>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-600">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-forest-700"></i> Agricultural Sciences</span>
+            <span class="font-semibold text-stone-800">7.60 / 10 CGPA</span>
+          </div>
+        </div>
+
+        <!-- Class XII -->
+        <div class="reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-bold">
+              2020
+            </span>
+            <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-200 text-xs font-bold">
+              Score: 73.4%
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-forest-950">XII (Bihar Board - BSEB)</h3>
+          <p class="text-stone-700 font-semibold text-sm sm:text-base mt-1">
+            Sir Ganesh Dutt Memorial College
+          </p>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-500">
+            <span>Senior Secondary Examination</span>
+            <span class="font-semibold text-stone-800">73.4% Aggregate</span>
+          </div>
+        </div>
+
+        <!-- Class X -->
+        <div class="reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-bold">
+              2018
+            </span>
+            <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-200 text-xs font-bold">
+              Score: 63.2%
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-forest-950">X (CBSE)</h3>
+          <p class="text-stone-700 font-semibold text-sm sm:text-base mt-1">
+            Blue Bells Academy
+          </p>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-500">
+            <span>Secondary School Examination</span>
+            <span class="font-semibold text-stone-800">63.2% Aggregate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section id="certifications" class="py-16 md:py-24 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-700 block mb-2">Verified Credentials (7)</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Certifications</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">
+            Specialized coursework in global agricultural supply chains, crop-production risk mitigation, advanced Excel analytics, and MSME entrepreneurship.
+          </p>
+        </div>
+
+        <!-- Certification Filter Tabs -->
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="filterCerts('all')" data-cert-filter="all" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all">
+            All (7)
+          </button>
+          <button onclick="filterCerts('uiuc')" data-cert-filter="uiuc" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all">
+            UIUC Supply Chain & Risk (5)
+          </button>
+          <button onclick="filterCerts('tech')" data-cert-filter="tech" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all">
+            Excel & MSME (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- UIUC Series Summary Banner -->
+      <div id="uiuc-banner" class="reveal mb-8 bg-forest-50 border border-forest-600/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-forest-900 text-harvest-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-certificate text-xl"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-forest-700">University of Illinois Urbana-Champaign (Coursera) Series</div>
+          <p class="text-stone-800 font-medium text-sm sm:text-base mt-0.5">
+            Completed <strong class="text-forest-950">five UIUC courses</strong> on agricultural supply chains, crop-production risk and risk-mitigation strategies (October 2026).
+          </p>
+        </div>
+      </div>
+
+      <!-- Certifications Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="certs-grid">
+        <!-- Cert 1 -->
+        <div data-cert-type="uiuc" class="cert-card reveal bg-stone-50 hover:bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 text-xs font-bold">UIUC • Coursera</span>
+              <span class="text-xs font-semibold text-stone-500">14 Oct '26</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Modern Issues in Food & Agriculture</h3>
+            <p class="text-sm text-stone-600 mt-2">University of Illinois Urbana-Champaign (Coursera)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-forest-700">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Food Systems & Policy Analysis</span>
+          </div>
+        </div>
+
+        <!-- Cert 2 -->
+        <div data-cert-type="uiuc" class="cert-card reveal bg-stone-50 hover:bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 text-xs font-bold">UIUC • Coursera</span>
+              <span class="text-xs font-semibold text-stone-500">13 Oct '26</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Strategies and Tools to Mitigate Agricultural Risk</h3>
+            <p class="text-sm text-stone-600 mt-2">University of Illinois Urbana-Champaign (Coursera)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-forest-700">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Risk-Mitigation Frameworks</span>
+          </div>
+        </div>
+
+        <!-- Cert 3 -->
+        <div data-cert-type="uiuc" class="cert-card reveal bg-stone-50 hover:bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 text-xs font-bold">UIUC • Coursera</span>
+              <span class="text-xs font-semibold text-stone-500">11 Oct '26</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Risks to Crop Production in Agriculture</h3>
+            <p class="text-sm text-stone-600 mt-2">University of Illinois Urbana-Champaign (Coursera)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-forest-700">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Crop-Production Risk Assessment</span>
+          </div>
+        </div>
+
+        <!-- Cert 4 -->
+        <div data-cert-type="uiuc" class="cert-card reveal bg-stone-50 hover:bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 text-xs font-bold">UIUC • Coursera</span>
+              <span class="text-xs font-semibold text-stone-500">10 Oct '26</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Supply Chain of Agriculture</h3>
+            <p class="text-sm text-stone-600 mt-2">University of Illinois Urbana-Champaign (Coursera)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-forest-700">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Farm-to-Market Value Chains</span>
+          </div>
+        </div>
+
+        <!-- Cert 5 -->
+        <div data-cert-type="uiuc" class="cert-card reveal bg-stone-50 hover:bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 text-xs font-bold">UIUC • Coursera</span>
+              <span class="text-xs font-semibold text-stone-500">9 Oct '26</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Issues in Supply Chain Management</h3>
+            <p class="text-sm text-stone-600 mt-2">University of Illinois Urbana-Champaign (Coursera)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center gap-2 text-xs font-semibold text-forest-700">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Logistics & Operational Bottlenecks</span>
+          </div>
+        </div>
+
+        <!-- Cert 6: Microsoft Excel (Advanced) -->
+        <div data-cert-type="tech" class="cert-card reveal bg-harvest-50/70 hover:bg-white rounded-2xl p-6 border border-harvest-500/40 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-harvest-100 text-harvest-600 text-xs font-bold">Technical Analytics</span>
+              <span class="text-xs font-semibold text-stone-500">Certified</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 leading-snug">Microsoft Excel (Advanced)</h3>
+            <p class="text-sm text-stone-700 mt-2 leading-relaxed">
+              Built proficiency in data organization, advanced formulas and data analysis using Microsoft Excel.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-harvest-500/20 flex items-center gap-2 text-xs font-semibold text-harvest-600">
+            <i class="fa-solid fa-table"></i>
+            <span>Data Organization & Formulas</span>
+          </div>
+        </div>
+
+        <!-- Cert 7: Entrepreneurship Awareness Programme (EAP) -->
+        <div data-cert-type="tech" class="cert-card reveal bg-harvest-50/70 hover:bg-white rounded-2xl p-6 border border-harvest-500/40 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between md:col-span-2 lg:col-span-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-forest-900 text-white text-xs font-bold">MSME Technology Centre</span>
+                <span class="text-xs font-semibold text-stone-600">20 Mar '23</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-forest-950">Entrepreneurship Awareness Programme (EAP)</h3>
+              <p class="text-sm sm:text-base text-stone-700 mt-1">
+                Completed at <strong class="text-forest-950 font-semibold">MSME Technology Centre, Indo German Tool Room, Aurangabad</strong>.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-200 text-xs font-bold text-forest-900">
+                <i class="fa-solid fa-lightbulb text-harvest-600"></i>
+                Venture & MSME Ecosystem
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SKILLS MATRIX SECTION -->
+  <section id="skills" class="py-16 md:py-24 bg-stone-50 border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-700 block mb-2">Capabilities & Competencies</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Core Skills Matrix</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">
+            Filter by competency pillar or search specific skills across Domain, Functional, Technical, and Professional areas.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full lg:w-72 no-print">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+            <input type="text" id="skill-search" oninput="searchSkills(this.value)" placeholder="Search a skill (e.g., Excel, Advisory)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-stone-200 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 outline-none text-sm text-stone-800 transition-all" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-8 reveal no-print">
+        <button onclick="filterSkillCategory('all')" data-skill-cat="all" class="skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all">
+          All Categories (4)
+        </button>
+        <button onclick="filterSkillCategory('domain')" data-skill-cat="domain" class="skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-stone-700 hover:border-forest-600 transition-all">
+          <i class="fa-solid fa-wheat-awn mr-1.5 text-forest-700"></i>Domain
+        </button>
+        <button onclick="filterSkillCategory('functional')" data-skill-cat="functional" class="skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-stone-700 hover:border-forest-600 transition-all">
+          <i class="fa-solid fa-boxes-stacked mr-1.5 text-forest-700"></i>Functional
+        </button>
+        <button onclick="filterSkillCategory('technical')" data-skill-cat="technical" class="skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-stone-700 hover:border-forest-600 transition-all">
+          <i class="fa-solid fa-chart-simple mr-1.5 text-forest-700"></i>Technical
+        </button>
+        <button onclick="filterSkillCategory('professional')" data-skill-cat="professional" class="skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-stone-700 hover:border-forest-600 transition-all">
+          <i class="fa-solid fa-users-gear mr-1.5 text-forest-700"></i>Professional
+        </button>
+      </div>
+
+      <!-- 4-Pillar Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skills-grid">
+        <!-- Domain -->
+        <div data-skill-group="domain" class="skill-group reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center">
+              <i class="fa-solid fa-seedling text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-forest-950">Domain Skills</h3>
+              <p class="text-xs text-stone-500">Agricultural Science & Field Extension</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Farmer Advisory</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Crop Protection</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Agri Value Chains</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Field Research</span>
+          </div>
+        </div>
+
+        <!-- Functional -->
+        <div data-skill-group="functional" class="skill-group reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-harvest-100 text-harvest-600 flex items-center justify-center">
+              <i class="fa-solid fa-truck-fast text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-forest-950">Functional Skills</h3>
+              <p class="text-xs text-stone-500">Agribusiness Strategy & Supply Chain</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-harvest-50 border border-harvest-500/30 text-stone-900 text-sm font-semibold">Market Research</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-harvest-50 border border-harvest-500/30 text-stone-900 text-sm font-semibold">Supply Chain Fundamentals</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-harvest-50 border border-harvest-500/30 text-stone-900 text-sm font-semibold">Agribusiness Operations</span>
+          </div>
+        </div>
+
+        <!-- Technical -->
+        <div data-skill-group="technical" class="skill-group reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-forest-900 text-harvest-400 flex items-center justify-center">
+              <i class="fa-solid fa-laptop-code text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-forest-950">Technical Skills</h3>
+              <p class="text-xs text-stone-500">Quantitative Analysis & Reporting</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 text-sm font-semibold">MS Excel (Advanced)</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 text-sm font-semibold">Data Analysis</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 text-sm font-semibold">PowerPoint</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 text-sm font-semibold">MS Office Suite</span>
+          </div>
+        </div>
+
+        <!-- Professional -->
+        <div data-skill-group="professional" class="skill-group reveal bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center">
+              <i class="fa-solid fa-handshake text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-forest-950">Professional Skills</h3>
+              <p class="text-xs text-stone-500">Leadership & Stakeholder Execution</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Leadership</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Communication</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Teamwork</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Problem Solving</span>
+            <span class="skill-pill px-3.5 py-2 rounded-xl bg-forest-50 border border-forest-200 text-forest-900 text-sm font-semibold">Team Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP ROLES & AWARDS SECTION -->
+  <section id="leadership" class="py-16 md:py-24 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left 7 Cols: Leadership Roles & Co-Curricular -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-forest-700 block mb-2">Institutional & Community Impact</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Leadership Roles</h2>
+          </div>
+
+          <!-- Role 1: PlaceCom -->
+          <div class="bg-stone-50 rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-forest-900 text-white text-xs font-bold mb-2">SIBM, Nagpur</span>
+                <h3 class="text-xl font-bold text-forest-950">Placement Coordinator — Placement Committee (PlaceCom)</h3>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-forest-800">
+                2026 – Present
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-stone-700 text-sm sm:text-base leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-angle-right text-forest-700 mt-1"></i>
+                <span>Coordinate between <strong class="text-forest-950 font-semibold">recruiters, PlaceCom and students</strong> for smooth placement-process execution.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-angle-right text-forest-700 mt-1"></i>
+                <span>Manage <strong class="text-forest-950 font-semibold">student communication, scheduling and follow-ups</strong> across recruitment activities.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Role 2: NSS Volunteer -->
+          <div class="bg-stone-50 rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-editorial">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold mb-2">National Service Scheme (NSS)</span>
+                <h3 class="text-xl font-bold text-forest-950">NSS Volunteer</h3>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-600">
+                Community Outreach
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-stone-700 text-sm sm:text-base leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-angle-right text-forest-700 mt-1"></i>
+                <span>Coordinated <strong class="text-forest-950 font-semibold">community and rural outreach initiatives</strong>, engaging local residents in social-awareness campaigns.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-angle-right text-forest-700 mt-1"></i>
+                <span>Led <strong class="text-forest-950 font-semibold">volunteer teams</strong> in planning and executing outreach activities.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Awards & Achievements -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-harvest-600 block mb-2">Honors & Recognition</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-forest-950">Awards & Achievements</h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Award 1 -->
+            <div class="bg-harvest-50/80 rounded-2xl p-5 sm:p-6 border border-harvest-500/40 shadow-sm flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-900 text-harvest-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-trophy text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-harvest-600 mb-1">National Innovation Recognition</div>
+                <p class="text-stone-800 text-sm sm:text-base font-medium leading-relaxed">
+                  Selected under the <strong class="text-forest-950 font-bold">Innovation for Solution</strong> initiative supported by <strong class="text-forest-950 font-bold">MSME, Government of India</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Award 2 -->
+            <div class="bg-harvest-50/80 rounded-2xl p-5 sm:p-6 border border-harvest-500/40 shadow-sm flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-800 text-harvest-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-lightbulb text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-harvest-600 mb-1">Agri-Food Entrepreneurship</div>
+                <p class="text-stone-800 text-sm sm:text-base font-medium leading-relaxed">
+                  Selected in the <strong class="text-forest-950 font-bold">E-Cell Business Plan Competition</strong> for the <strong class="text-forest-950 font-bold">Millet Chaas Powder</strong> venture.
+                </p>
+              </div>
+            </div>
+
+            <!-- Award 3 -->
+            <div class="bg-harvest-50/80 rounded-2xl p-5 sm:p-6 border border-harvest-500/40 shadow-sm flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-medal text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-harvest-600 mb-1">Campus Athletics Champion</div>
+                <p class="text-stone-800 text-sm sm:text-base font-medium leading-relaxed">
+                  Won <strong class="text-forest-950 font-bold">First Prize in the Volleyball Competition</strong> at <strong class="text-forest-950 font-bold">SIBM Nagpur</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE RECRUITER CONNECT / CONTACT SECTION -->
+  <section id="contact" class="py-16 md:py-24 bg-forest-950 text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Contact Info -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-800 text-harvest-400 text-xs font-bold uppercase tracking-wider">
+            Summer Internship & Agribusiness Inquiries
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Let’s Build Efficient Agricultural Value Chains Together
+          </h2>
+          <p class="text-forest-100/85 text-base leading-relaxed">
+            Available for Summer Internships in <strong class="text-white">Agri Supply Chain Management</strong>, <strong class="text-white">Market Research</strong>, and <strong class="text-white">Agribusiness Operations</strong>.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-forest-900/90 border border-white/10">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-forest-800 text-harvest-400 flex items-center justify-center">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-forest-100/70">Institute Email</div>
+                  <div class="text-sm font-semibold text-white break-all">srivats.2028@sibmnagpur.edu.in</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('srivats.2028@sibmnagpur.edu.in', 'Email address')" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" title="Copy Email">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-forest-900/90 border border-white/10">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-forest-800 text-harvest-400 flex items-center justify-center">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-forest-100/70">Direct Mobile</div>
+                  <div class="text-sm font-semibold text-white">+91-9370753559</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('+91-9370753559', 'Phone number')" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" title="Copy Phone">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-forest-900/90 border border-white/10">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-forest-800 text-harvest-400 flex items-center justify-center">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-forest-100/70">Hometown & Campus</div>
+                  <div class="text-sm font-semibold text-white">Patna, Bihar • SIBM Nagpur</div>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Srivats%20SIBM%20Nagpur" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-xs font-bold text-white transition-colors">
+                LinkedIn <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Recruiter Quick-Draft Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white text-stone-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-editorial font-bold text-forest-950">Quick Outreach Builder</h3>
+                <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Select a domain focus to generate and send a direct email to Srivats.</p>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold">
+                <i class="fa-solid fa-paper-plane"></i> Direct Mail
+              </span>
+            </div>
+
+            <form id="outreach-form" onsubmit="handleOutreachSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="recruiter-name" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Your Name / Organization</label>
+                  <input type="text" id="recruiter-name" required placeholder="e.g., Ananya Sharma, AgriCorp" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:border-forest-700 focus:bg-white outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label for="opportunity-area" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Opportunity Domain</label>
+                  <select id="opportunity-area" onchange="updateDraftMessage()" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:border-forest-700 focus:bg-white outline-none text-sm font-medium transition-all">
+                    <option value="Agri Supply Chain Management">Agri Supply Chain Management (Summer Internship)</option>
+                    <option value="Market Research & Value-Chain Analysis">Market Research & Value-Chain Analysis</option>
+                    <option value="Agribusiness Operations & Farmer Advisory">Agribusiness Operations & Farmer Advisory</option>
+                    <option value="Campus Recruitment / PlaceCom Coordination">Campus Recruitment / PlaceCom Coordination</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="outreach-message" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Message Preview (Editable)</label>
+                <textarea id="outreach-message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 focus:border-forest-700 focus:bg-white outline-none text-sm leading-relaxed transition-all">Hi Srivats, we reviewed your profile at SIBM Nagpur (MBA Food & Agribusiness Management) and would like to connect regarding a Summer Internship opportunity in Agri Supply Chain Management.</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="submit" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-envelope-open-text text-harvest-400"></i>
+                  <span>Open in Email Client</span>
+                </button>
+                <button type="button" onclick="copyOutreachMessage()" class="px-5 py-3 rounded-xl border border-stone-200 hover:border-forest-700 text-stone-700 hover:text-forest-900 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-forest-100/70">
+        <div>
+          <span class="font-bold text-white">SRIVATS</span> • MBA (Food & Agribusiness Management), SIBM Nagpur • B.Sc. (Agriculture)
+        </div>
+        <div>
+          Patna, Bihar • +91-9370753559 • srivats.2028@sibmnagpur.edu.in
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // 1. Toast Notification Utility
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 bg-forest-900 text-white px-4 py-3 rounded-xl shadow-xl border border-forest-600/40 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-harvest-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 2. Reliable Clipboard Copy (iFrame-safe fallback)
+    function copyToClipboard(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Could not copy ${label}`);
+      }
+    }
+
+    // 3. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // 4. Career Trajectory Switcher (Short-Term vs Long-Term)
+    function switchGoal(horizon) {
+      const shortBtn = document.getElementById('btn-short-term');
+      const longBtn = document.getElementById('btn-long-term');
+      const shortPanel = document.getElementById('goal-short-panel');
+      const longPanel = document.getElementById('goal-long-panel');
+
+      if (horizon === 'short') {
+        shortBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-harvest-400 text-forest-950 shadow-sm';
+        longBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-forest-100 hover:text-white';
+        shortPanel.classList.remove('hidden');
+        longPanel.classList.add('hidden');
+      } else {
+        longBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-harvest-400 text-forest-950 shadow-sm';
+        shortBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-forest-100 hover:text-white';
+        longPanel.classList.remove('hidden');
+        shortPanel.classList.add('hidden');
+      }
+    }
+
+    // 5. Experience Filter Logic
+    function filterExperience(category) {
+      const buttons = document.querySelectorAll('.exp-filter-btn');
+      const cards = document.querySelectorAll('.exp-card');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'exp-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all';
+        } else {
+          btn.className = 'exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all';
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. Certifications Filter Logic
+    function filterCerts(type) {
+      const buttons = document.querySelectorAll('.cert-filter-btn');
+      const cards = document.querySelectorAll('.cert-card');
+      const banner = document.getElementById('uiuc-banner');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.certFilter === type) {
+          btn.className = 'cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all';
+        } else {
+          btn.className = 'cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-forest-50 transition-all';
+        }
+      });
+
+      if (type === 'tech') {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+      }
+
+      cards.forEach(card => {
+        if (type === 'all' || card.dataset.certType === type) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 7. Skills Matrix Filter & Real-Time Search
+    let currentSkillCat = 'all';
+
+    function filterSkillCategory(cat) {
+      currentSkillCat = cat;
+      const buttons = document.querySelectorAll('.skill-cat-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.skillCat === cat) {
+          btn.className = 'skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all';
+        } else {
+          btn.className = 'skill-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-stone-700 hover:border-forest-600 transition-all';
+        }
+      });
+      applySkillVisibility();
+    }
+
+    function searchSkills(query) {
+      applySkillVisibility(query.trim().toLowerCase());
+    }
+
+    function applySkillVisibility(query = document.getElementById('skill-search').value.trim().toLowerCase()) {
+      const groups = document.querySelectorAll('.skill-group');
+
+      groups.forEach(group => {
+        const groupName = group.dataset.skillGroup;
+        const pills = group.querySelectorAll('.skill-pill');
+        let hasMatchingPill = false;
+
+        pills.forEach(pill => {
+          const text = pill.textContent.toLowerCase();
+          if (!query || text.includes(query)) {
+            pill.classList.remove('opacity-30');
+            if (query) {
+              pill.classList.add('ring-2', 'ring-forest-600');
+            } else {
+              pill.classList.remove('ring-2', 'ring-forest-600');
+            }
+            hasMatchingPill = true;
+          } else {
+            pill.classList.add('opacity-30');
+            pill.classList.remove('ring-2', 'ring-forest-600');
+          }
+        });
+
+        const matchesCategory = currentSkillCat === 'all' || groupName === currentSkillCat;
+        if (matchesCategory && hasMatchingPill) {
+          group.classList.remove('hidden');
+        } else {
+          group.classList.add('hidden');
+        }
+      });
+    }
+
+    // 8. Recruiter Outreach Draft Builder
+    function updateDraftMessage() {
+      const area = document.getElementById('opportunity-area').value;
+      const msgBox = document.getElementById('outreach-message');
+      msgBox.value = `Hi Srivats, we reviewed your profile at SIBM Nagpur (MBA Food & Agribusiness Management) and would like to connect regarding an opportunity in ${area}.`;
+    }
+
+    function handleOutreachSubmit(e) {
+      e.preventDefault();
+      const sender = document.getElementById('recruiter-name').value.trim();
+      const area = document.getElementById('opportunity-area').value;
+      const body = document.getElementById('outreach-message').value.trim();
+
+      const subject = encodeURIComponent(`Summer Internship / Agribusiness Inquiry — ${area} (${sender})`);
+      const mailBody = encodeURIComponent(`${body}\n\nBest regards,\n${sender}`);
+      window.location.href = `mailto:srivats.2028@sibmnagpur.edu.in?subject=${subject}&body=${mailBody}`;
+      showToast('Opening your email client with drafted message...');
+    }
+
+    function copyOutreachMessage() {
+      const body = document.getElementById('outreach-message').value.trim();
+      copyToClipboard(body, 'Outreach message');
+    }
+
+    // 9. Scroll Reveal & Active Nav Spy
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealEls.forEach(el => observer.observe(el));
+
+      // Scroll-spy for desktop nav
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 130;
+          if (window.scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('bg-forest-50', 'text-forest-900', 'font-semibold');
+          if (link.getAttribute('href') === `#${current}` || (current === 'top' && link.getAttribute('href') === '#profile')) {
+            link.classList.add('bg-forest-50', 'text-forest-900', 'font-semibold');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
